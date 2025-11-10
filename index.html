@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alexander Van den Putte | IE Portfolio</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/typed.js/2.0.12/typed.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/echarts/5.4.3/echarts.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/js/splide.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/css/splide.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/splitting@1.0.6/dist/splitting.css">
+    <script src="https://unpkg.com/splitting@1.0.6/dist/splitting.min.js"></script>
+    
+    <style>
+        :root {
+            --charcoal-dark: #1D2A3A; /* Dark background */
+            --charcoal-light: #2A3B4F; /* Lighter card background */
+            --text-primary: #F8F9FA; /* Bright text */
+            --text-secondary: #C0C5CC; /* Subdued text */
+            --accent-teal: #4DB6AC; /* Main accent */
+            --accent-teal-dark: #26A69A; /* Hover */
+
+            --font-heading: 'Montserrat', sans-serif;
+            --font-body: 'Open Sans', sans-serif;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: var(--font-body);
+            background: var(--charcoal-dark);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        /* Floating Island Glass Navigation Bar - DESKTOP */
+        .glass-nav {
+            --bg-color: rgba(29, 42, 58, 0.7);
+            --highlight: rgba(255, 255, 255, 0.2);
+            --text: #F8F9FA;
+            
+            position: fixed;
+            top: 1rem;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 95%;
+            max-width: 800px;
+            border-radius: 16px;
+            overflow: hidden;
+            background: transparent;
+            z-index: 1000;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .glass-filter,
+        .glass-overlay,
+        .glass-specular {
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+        }
+
+        .glass-filter {
+            z-index: 1;
+            backdrop-filter: blur(20px) saturate(180%);
+            -webkit-backdrop-filter: blur(20px) saturate(180%);
+            filter: url(#glass-distortion) saturate(120%) brightness(1.1);
+        }
+
+        .glass-overlay {
+            z-index: 2;
+            background: var(--bg-color);
+        }
+
+        .glass-specular {
+            z-index: 3;
+            box-shadow: 
+                inset 1px 1px 0 var(--highlight),
+                inset -1px -1px 0 rgba(0, 0, 0, 0.1);
+        }
+
+        .glass-content {
+            position: relative;
+            z-index: 4;
+            padding: 1rem 2rem;
+            display: flex;
+            /* UPDATED: Puts logo left, links right */
+            justify-content: space-between; 
+            align-items: center;
+        }
+
+        .glass-logo {
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--accent-teal);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .glass-logo:hover {
+            color: var(--text-primary);
+            transform: scale(1.05);
+        }
+
+        .nav-list {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .nav-item {
+            color: var(--text);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+            padding: 0.4rem 0.8rem;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+            font-family: var(--font-body);
+            white-space: nowrap;
+        }
+
+        .nav-item:hover {
+            background-color: rgba(77, 182, 172, 0.2);
+            transform: translateY(-1px);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+        }
+
+        .nav-item.active {
+            background-color: rgba(77, 182, 172, 0.3);
+            color: var(--accent-teal);
+            transform: translateY(-1px);
+            box-shadow: 0 2px 8px rgba(77, 182, 172, 0.25);
+        }
+
+        /* Mobile Hamburger Menu */
+        .mobile-menu {
+            display: none;
+            position: fixed;
+            top: 1rem;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 95%;
+            max-width: 400px;
+            z-index: 1000;
+        }
+
+        .mobile-hamburger {
+            position: relative;
+            width: 100%;
+            border-radius: 16px;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .mobile-hamburger .glass-filter,
+        .mobile-hamburger .glass-overlay,
+        .mobile-hamburger .glass-specular {
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+        }
+
+        .mobile-hamburger .glass-filter {
+            z-index: 1;
+            backdrop-filter: blur(20px) saturate(180%);
+            -webkit-backdrop-filter: blur(20px) saturate(180%);
+            filter: url(#glass-distortion) saturate(120%) brightness(1.1);
+        }
+
+        .mobile-hamburger .glass-overlay {
+            z-index: 2;
+            background: rgba(29, 42, 58, 0.7);
+        }
+
+        .mobile-hamburger .glass-specular {
+            z-index: 3;
+            box-shadow: 
+                inset 1px 1px 0 rgba(255, 255, 255, 0.2),
+                inset -1px -1px 0 rgba(0, 0, 0, 0.1);
+        }
+
+        .mobile-hamburger .glass-content {
+            position: relative;
+            z-index: 4;
+            padding: 1rem 2rem;
+            color: var(--text-primary);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-family: var(--font-heading);
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .hamburger-icon {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            transition: transform 0.3s ease;
+            /* This ensures the bars rotate from their center */
+            justify-content: center;
+            align-items: center;
+            width: 20px;
+            height: 14px; /* (2px * 3 bars) + (4px * 2 gaps) = 14px */
+        }
+
+        .hamburger-icon span {
+            width: 20px;
+            height: 2px;
+            background: var(--text-primary);
+            border-radius: 2px;
+            transition: all 0.3s ease;
+            /* This makes the rotation look clean */
+            transform-origin: center;
+        }
+
+        /* Mobile Dropdown Menu */
+        .mobile-dropdown-content {
+            position: relative;
+            overflow: hidden;
+            max-height: 0;
+            transition: max-height 0.4s ease;
+            border-radius: 16px;
+            margin-top: 8px;
+        }
+
+        .mobile-dropdown-content .glass-filter,
+        .mobile-dropdown-content .glass-overlay,
+        .mobile-dropdown-content .glass-specular {
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+        }
+
+        .mobile-dropdown-content .glass-filter {
+            z-index: 1;
+            backdrop-filter: blur(20px) saturate(180%);
+            -webkit-backdrop-filter: blur(20px) saturate(180%);
+            filter: url(#glass-distortion) saturate(120%) brightness(1.1);
+        }
+
+        .mobile-dropdown-content .glass-overlay {
+            z-index: 2;
+            background: rgba(29, 42, 58, 0.8);
+        }
+
+        .mobile-dropdown-content .glass-specular {
+            z-index: 3;
+            box-shadow: 
+                inset 1px 1px 0 rgba(255, 255, 255, 0.2),
+                inset -1px -1px 0 rgba(0, 0, 0, 0.1);
+        }
+
+        .mobile-nav-list {
+            position: relative;
+            z-index: 4;
+            list-style: none;
+            margin: 0;
+            padding: 1.5rem;
+            opacity: 0;
+            transform: translateY(-10px);
+            transition: all 0.3s ease 0.1s;
+        }
+
+        .mobile-nav-list li {
+            margin-bottom: 0.8rem;
+        }
+
+        .mobile-nav-list li:last-child {
+            margin-bottom: 0;
+        }
+
+        .mobile-nav-item {
+            color: var(--text-primary);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+            padding: 1rem 1.5rem;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            font-family: var(--font-body);
+            display: block;
+            /* UPDATED: Aligns text to the right */
+            text-align: right;
+        }
+
+        .mobile-nav-item:hover,
+        .mobile-nav-item.active {
+            background-color: rgba(77, 182, 172, 0.3);
+            color: var(--accent-teal);
+            transform: translateY(-2px);
+            /* UPDATED: Reduced the glow for a cleaner, modern look */
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Mobile Menu Toggle States */
+        #mobile-menu-toggle {
+            display: none;
+        }
+
+        #mobile-menu-toggle:checked ~ .mobile-hamburger .hamburger-icon {
+            /* No rotation needed on the container */
+        }
+
+        /* UPDATED: Correct 'X' transform */
+        #mobile-menu-toggle:checked ~ .mobile-hamburger .hamburger-icon span:nth-child(1) {
+            transform: translateY(6px) rotate(45deg);
+        }
+
+        #mobile-menu-toggle:checked ~ .mobile-hamburger .hamburger-icon span:nth-child(2) {
+            opacity: 0;
+            transform: scale(0);
+        }
+        
+        /* UPDATED: Correct 'X' transform */
+        #mobile-menu-toggle:checked ~ .mobile-hamburger .hamburger-icon span:nth-child(3) {
+            transform: translateY(-6px) rotate(-45deg);
+        }
+
+        #mobile-menu-toggle:checked ~ .mobile-dropdown-content {
+            max-height: 300px;
+        }
+
+        #mobile-menu-toggle:checked ~ .mobile-dropdown-content .mobile-nav-list {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive Design - Mobile Only */
+        @media (max-width: 768px) {
+            .glass-nav {
+                display: none; /* Hide desktop navigation on mobile */
+            }
+            
+            .mobile-menu {
+                display: block; /* Show mobile menu on mobile */
+            }
+            
+            /* UPDATED: main-content margin-top was missing */
+            .main-content {
+                margin-top: 100px; /* Adjust for mobile menu height */
+            }
+        }
+
+        /* Keep desktop styles for larger screens */
+        @media (min-width: 769px) {
+            .mobile-menu {
+                display: none; /* Hide mobile menu on desktop */
+            }
+            
+            .glass-nav {
+                display: block; /* Show desktop navigation on desktop */
+            }
+
+            .main-content {
+                margin-top: 100px; /* Adjust for desktop menu height */
+            }
+        }
+        
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            /* Adjust hero to start from the top edge */
+            margin-top: -100px;
+        }
+        
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(rgba(29, 42, 58, 0.7), rgba(18, 18, 18, 0.9)), url('https://via.placeholder.com/1920x1080/1D2A3A/F8F9FA?text=Industrial+Blueprint');
+            background-size: cover;
+            background-position: center;
+            z-index: -1;
+        }
+        
+        .hero-content {
+            text-align: center;
+            max-width: 800px;
+            padding: 0 2rem;
+            z-index: 2;
+        }
+        
+        .hero h1 {
+            font-family: var(--font-heading);
+            font-size: clamp(2rem, 5vw, 4rem);
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+            line-height: 1.2; 
+        }
+        
+        .hero-subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            color: var(--text-secondary);
+            font-family: var(--font-body);
+            font-weight: 400;
+        }
+        
+        .typed-container {
+            font-family: var(--font-body);
+            font-weight: 600;
+            font-size: 1.2rem;
+            color: var(--accent-teal);
+            margin-bottom: 3rem;
+            min-height: 2rem;
+        }
+        
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 5px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-family: var(--font-heading);
+        }
+        
+        .btn-primary {
+            background: var(--accent-teal);
+            color: var(--charcoal-dark);
+        }
+        
+        .btn-primary:hover {
+            background: var(--accent-teal-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            color: var(--text-primary);
+            border: 2px solid var(--text-secondary);
+        }
+        
+        .btn-secondary:hover {
+            background: var(--text-primary);
+            color: var(--charcoal-dark);
+            border-color: var(--text-primary);
+            transform: translateY(-2px);
+        }
+        
+        /* Achievement Section */
+        .achievements {
+            padding: 5rem 0;
+            background: var(--charcoal-light);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        
+        .section-title {
+            font-family: var(--font-heading);
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            color: var(--text-primary);
+        }
+        
+        .achievements-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .achievement-card {
+            background: var(--charcoal-dark);
+            border-radius: 10px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 1px solid var(--charcoal-light);
+        }
+        
+        .achievement-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+            border-color: var(--accent-teal);
+        }
+        
+        .achievement-number {
+            font-family: var(--font-heading);
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--accent-teal);
+            display: block;
+        }
+        
+        .achievement-label {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            margin-top: 0.5rem;
+        }
+        
+        /* Skills Preview */
+        .skills-preview {
+            padding: 5rem 0;
+            background: var(--charcoal-dark);
+        }
+        
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+        
+        .skill-item {
+            background: var(--charcoal-light);
+            border-radius: 10px;
+            padding: 2rem;
+            transition: all 0.3s ease;
+        }
+        
+        .skill-item:hover {
+            background: #3A4C63;
+            transform: translateY(-3px);
+        }
+        
+        .skill-name {
+            font-family: var(--font-heading);
+            font-size: 1.3rem;
+            color: var(--text-primary);
+            margin-bottom: 1rem;
+        }
+        
+        .skill-bar {
+            height: 8px;
+            background: var(--charcoal-dark);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        
+        .skill-progress {
+            height: 100%;
+            background: var(--accent-teal);
+            border-radius: 4px;
+            transition: width 2s ease;
+            width: 0;
+        }
+        
+        /* Projects Carousel */
+        .projects-section {
+            padding: 5rem 0;
+            background: var(--charcoal-light);
+        }
+        
+        .project-card {
+            background: var(--charcoal-dark);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            border: 1px solid var(--charcoal-light);
+        }
+        
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            border-color: var(--accent-teal);
+        }
+        
+        .project-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            background: var(--charcoal-light);
+        }
+        
+        .project-content {
+            padding: 1.5rem;
+        }
+        
+        .project-title {
+            font-family: var(--font-heading);
+            font-size: 1.3rem;
+            color: var(--accent-teal);
+            margin-bottom: 1rem;
+        }
+        
+        .project-description {
+            color: var(--text-secondary);
+            line-height: 1.6;
+            min-height: 100px;
+        }
+	
+    	.cta-shortcut {
+		    background: var(--charcoal-dark);
+		    padding: 5rem 0;
+		    text-align: center;
+		    border-top: 1px solid var(--charcoal-light);
+       		border-bottom: 1px solid var(--charcoal-light);
+    	}
+
+    	.cta-shortcut .section-title {
+        	margin-bottom: 2rem;
+        	font-size: 2rem;
+        	color: var(--accent-teal);
+    	}
+
+    	.cta-shortcut .btn-primary {
+		    padding: 1rem 2rem;
+        	font-size: 1rem;
+   	    }
+	
+        /* Footer */
+        footer {
+            background: var(--charcoal-dark);
+            padding: 2rem 0;
+            text-align: center;
+            border-top: 1px solid var(--charcoal-light);
+        }
+        
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        
+        .footer-text {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+        
+        /* Animation Classes */
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s ease;
+        }
+        
+        .reveal.revealed {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+	#particles-js {
+    		position: fixed;
+    		width: 100%;
+    		height: 100%;
+    		top: 0;
+    		left: 0;
+    		z-index: -1;
+    		background-color: var(--charcoal-dark);
+	}
+    </style>
+</head>
+<body>
+    <svg style="display: none">
+        <filter id="glass-distortion">
+            <feTurbulence type="turbulence" baseFrequency="0.008" numOctaves="2" result="noise" />
+            <feDisplacementMap in="SourceGraphic" in2="noise" scale="77" />
+        </filter>
+    </svg>
+
+    <nav class="glass-nav">
+        <div class="glass-filter"></div>
+        <div class="glass-overlay"></div>
+        <div class="glass-specular"></div>
+        <div class="glass-content">
+            <a href="index.html" class="glass-logo">AVdP</a>
+            <ul class="nav-list">
+                <li><a href="index.html" class="nav-item active">Home</a></li>
+                <li><a href="about.html" class="nav-item">About</a></li>
+                <li><a href="projects.html" class="nav-item">Projects</a></li>
+                <li><a href="contact.html" class="nav-item">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="mobile-menu">
+        <input type="checkbox" id="mobile-menu-toggle" class="dropdown-toggle">
+        
+        <label for="mobile-menu-toggle" class="mobile-hamburger">
+            <div class="glass-filter"></div>
+            <div class="glass-overlay"></div>
+            <div class="glass-specular"></div>
+            <div class="glass-content">
+                <a href="index.html" class="glass-logo">AVdP</a>
+                <div class="hamburger-icon">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </label>
+        
+        <div class="mobile-dropdown-content">
+            <div class="glass-filter"></div>
+            <div class="glass-overlay"></div>
+            <div class="glass-specular"></div>
+            <ul class="mobile-nav-list">
+                <li><a href="index.html" class="mobile-nav-item active">Home</a></li>
+                <li><a href="about.html" class="mobile-nav-item">About</a></li>
+                <li><a href="projects.html" class="mobile-nav-item">Projects</a></li>
+                <li><a href="contact.html" class="mobile-nav-item">Contact</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <div id="particles-js"></div>
+
+    <section id="home" class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-content">
+            <h1 class="split-text">Alexander<br>Van den Putte</h1>
+            <div class="hero-subtitle">Master's Student Industrial Engineering</div>
+            <div class="typed-container">
+                <span id="typed-text"></span>
+            </div>
+            <div class="cta-buttons">
+                <a href="about.html" class="btn btn-primary">
+                    <span>View My CV</span>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+                    </svg>
+                </a>
+                <a href="contact.html" class="btn btn-secondary">
+                    <span>Get In Touch</span>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section class="achievements">
+        <div class="container">
+            <h2 class="section-title reveal">Key Metrics</h2>
+            <div class="achievements-grid">
+                <div class="achievement-card reveal">
+                    <span class="achievement-number counter" data-target="1">0</span>
+                    <div class="achievement-label">Bachelor's Thesis Award</div>
+                </div>
+                <div class="achievement-card reveal">
+                    <span class="achievement-number counter" data-target="5">0</span>
+                    <div class="achievement-label">Industrial Placements</div>
+                </div>
+                <div class="achievement-card reveal">
+                    <span class="achievement-number counter" data-target="9">0</span>
+                    <div class="achievement-label">Key Technical Skills</div>
+                </div>
+                <div class="achievement-card reveal">
+                    <span class="achievement-number counter" data-target="2026">0</span>
+                    <div class="achievement-label">Expected Graduation</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="skills-preview">
+        <div class="container">
+            <h2 class="section-title reveal">Technical Skills</h2>
+            <div class="skills-grid">
+                <div class="skill-item reveal">
+                    <div class="skill-name">MS365</div>
+                    <div class="skill-bar">
+                        <div class="skill-progress" data-width="100"></div>
+                    </div>
+                </div>
+                <div class="skill-item reveal">
+                    <div class="skill-name">Autodesk Inventor (CAD)</div>
+                    <div class="skill-bar">
+                        <div class="skill-progress" data-width="95"></div>
+                    </div>
+                </div>
+                <div class="skill-item reveal">
+                    <div class="skill-name">TIA Portal</div>
+                    <div class="skill-bar">
+                        <div class="skill-progress" data-width="80"></div>
+                    </div>
+                </div>
+                <div class="skill-item reveal">
+                    <div class="skill-name">MATLAB/Simulink</div>
+                    <div class="skill-bar">
+                        <div class="skill-progress" data-width="75"></div>
+                    </div>
+                </div>
+                <div class="skill-item reveal">
+                    <div class="skill-name">FEA (Abaqus)</div>
+                    <div class="skill-bar">
+                        <div class="skill-progress" data-width="70"></div>
+                    </div>
+                </div>
+                <div class="skill-item reveal">
+                    <div class="skill-name">Python</div>
+                    <div class="skill-bar">
+                        <div class="skill-progress" data-width="60"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="projects-section">
+        <div class="container">
+            <h2 class="section-title reveal">Featured Projects</h2>
+            <div class="splide project-carousel reveal">
+                <div class="splide__track">
+                    <ul class="splide__list">
+                        <li class="splide__slide">
+                            <div class="project-card">
+                                <img src="resources/ornithopter.jpg" alt="STEM Project Winner" class="project-image">
+                                <div class="project-content">
+                                    <h3 class="project-title">Bachelor's Thesis: Ornithopter</h3>
+                                    <p class="project-description">Award-winning final year project. Designed and prototyped a biomechanical ornithopter to precisely mimic a bird's wing flap.</p>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="splide__slide">
+                            <div class="project-card">
+                                <img src="resources/prototyping.jpg" alt="Personal Projects" class="project-image">
+                                <div class="project-content">
+                                    <h3 class="project-title">Personal Prototyping</h3>
+                                    <p class="project-description">Using 3D printing, lasercutting, and electronics to invent new products, create custom solutions, and repair broken parts. A hands-on thinker and maker.</p>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="splide__slide">
+                            <div class="project-card">
+                                <img src="resources/maakplek.jpg" alt="De Maakplek" class="project-image">
+                                <div class="project-content">
+                                    <h3 class="project-title">Volunteer at 'De Maakplek'</h3>
+                                    <p class="project-description">Volunteering at 'De Maakplek' in Westerlo, a public makerspace. I help people use technologies like 3D printers and lasercutters, and I develop workshops.</p>
+                                </div>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-shortcut">
+        <div class="container">
+            <h2 class="section-title reveal">Ready to Connect?</h2>
+            <a href="contact.html" class="btn btn-primary reveal">
+                <span>Send Me a Message</span>
+            </a>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <p class="footer-text">&copy; 2025 Alexander Van den Putte. All rights reserved. | Industrial Engineering Portfolio</p>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <script>
+    particlesJS('particles-js', 
+      {
+        "particles": {
+          "number": { "value": 80, "density": { "enable": true, "value_area": 800 } },
+          "color": { "value": "#4DB6AC" },
+          "shape": { "type": "circle", "stroke": { "width": 0, "color": "#000000" }, "polygon": { "nb_sides": 5 } },
+          "opacity": { "value": 0.5, "random": false, "anim": { "enable": false, "speed": 1, "opacity_min": 0.1, "sync": false } },
+          "size": { "value": 3, "random": true, "anim": { "enable": false, "speed": 40, "size_min": 0.1, "sync": false } },
+          "line_linked": { "enable": true, "distance": 150, "color": "#C0C5CC", "opacity": 0.4, "width": 1 },
+          "move": { "enable": true, "speed": 3, "direction": "none", "random": false, "straight": false, "out_mode": "out", "bounce": false, "attract": { "enable": false, "rotateX": 600, "rotateY": 1200 } }
+        },
+        "interactivity": {
+          "detect_on": "canvas",
+          "events": { "onhover": { "enable": true, "mode": "repulse" }, "onclick": { "enable": true, "mode": "push" }, "resize": true },
+          "modes": {
+            "grab": { "distance": 400, "line_linked": { "opacity": 1 } },
+            "bubble": { "distance": 400, "size": 40, "duration": 2, "opacity": 8, "speed": 3 },
+            "repulse": { "distance": 100, "duration": 0.4 },
+            "push": { "particles_nb": 4 },
+            "remove": { "particles_nb": 2 }
+          }
+        },
+        "retina_detect": true
+      }
+    );
+    </script>
+    
+</body>
+</html>
