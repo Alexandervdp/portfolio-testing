@@ -176,6 +176,7 @@
             border-radius: inherit;
         }
 
+        /* Glass effect for hamburger */
         .mobile-hamburger .glass-filter {
             z-index: 1;
             backdrop-filter: blur(20px) saturate(180%);
@@ -248,6 +249,7 @@
             border-radius: inherit;
         }
 
+        /* Glass effect for dropdown */
         .mobile-dropdown-content .glass-filter {
             z-index: 1;
             backdrop-filter: blur(20px) saturate(180%);
@@ -257,7 +259,7 @@
 
         .mobile-dropdown-content .glass-overlay {
             z-index: 2;
-            background: rgba(29, 42, 58, 0.8);
+            background: rgba(29, 42, 58, 0.7);
         }
 
         .mobile-dropdown-content .glass-specular {
@@ -356,6 +358,11 @@
             .main-content {
                 margin-top: 100px; /* Adjust for mobile menu height */
             }
+            
+            /* REMOVED: The overrides that forced the mobile menu to be opaque/solid.
+               It will now inherit the standard .glass-filter and .glass-overlay 
+               styles defined above, ensuring the glass effect works on mobile.
+            */
         }
 
         /* Keep desktop styles for larger screens */
@@ -699,6 +706,7 @@
             <a href="index.html" class="glass-logo">AVdP</a>
             <ul class="nav-list">
                 <li><a href="index.html" class="nav-item active">Home</a></li>
+                <li><a href="slider.html" class="nav-item">Slider</a></li>
                 <li><a href="about.html" class="nav-item">About</a></li>
                 <li><a href="projects.html" class="nav-item">Projects</a></li>
                 <li><a href="contact.html" class="nav-item">Contact</a></li>
@@ -729,6 +737,7 @@
             <div class="glass-specular"></div>
             <ul class="mobile-nav-list">
                 <li><a href="index.html" class="mobile-nav-item active">Home</a></li>
+                <li><a href="slider.html" class="mobile-nav-item">Slider</a></li>
                 <li><a href="about.html" class="mobile-nav-item">About</a></li>
                 <li><a href="projects.html" class="mobile-nav-item">Projects</a></li>
                 <li><a href="contact.html" class="mobile-nav-item">Contact</a></li>
@@ -738,148 +747,147 @@
 
     <div id="particles-js"></div>
 
-    <section id="home" class="hero">
-        <div class="hero-bg"></div>
-        <div class="hero-content">
-            <h1 class="split-text">Alexander<br>Van den Putte</h1>
-            <div class="hero-subtitle">Master's Student Industrial Engineering</div>
-            <div class="typed-container">
-                <span id="typed-text"></span>
+    <main class="main-content"> <section id="home" class="hero">
+            <div class="hero-bg"></div>
+            <div class="hero-content">
+                <h1 class="split-text">Alexander<br>Van den Putte</h1>
+                <div class="hero-subtitle">Master's Student Industrial Engineering</div>
+                <div class="typed-container">
+                    <span id="typed-text"></span>
+                </div>
+                <div class="cta-buttons">
+                    <a href="about.html" class="btn btn-primary">
+                        <span>View My CV</span>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+                        </svg>
+                    </a>
+                    <a href="contact.html" class="btn btn-secondary">
+                        <span>Get In Touch</span>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+                        </svg>
+                    </a>
+                </div>
             </div>
-            <div class="cta-buttons">
-                <a href="about.html" class="btn btn-primary">
-                    <span>View My CV</span>
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-                        <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
-                    </svg>
+        </section>
+
+        <section class="achievements">
+            <div class="container">
+                <h2 class="section-title reveal">Key Metrics</h2>
+                <div class="achievements-grid">
+                    <div class="achievement-card reveal">
+                        <span class="achievement-number counter" data-target="1">0</span>
+                        <div class="achievement-label">Bachelor's Thesis Award</div>
+                    </div>
+                    <div class="achievement-card reveal">
+                        <span class="achievement-number counter" data-target="5">0</span>
+                        <div class="achievement-label">Industrial Placements</div>
+                    </div>
+                    <div class="achievement-card reveal">
+                        <span class="achievement-number counter" data-target="9">0</span>
+                        <div class="achievement-label">Key Technical Skills</div>
+                    </div>
+                    <div class="achievement-card reveal">
+                        <span class="achievement-number counter" data-target="2026">0</span>
+                        <div class="achievement-label">Expected Graduation</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="skills-preview">
+            <div class="container">
+                <h2 class="section-title reveal">Technical Skills</h2>
+                <div class="skills-grid">
+                    <div class="skill-item reveal">
+                        <div class="skill-name">MS365</div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" data-width="100"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item reveal">
+                        <div class="skill-name">Autodesk Inventor (CAD)</div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" data-width="95"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item reveal">
+                        <div class="skill-name">TIA Portal</div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" data-width="80"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item reveal">
+                        <div class="skill-name">MATLAB/Simulink</div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" data-width="75"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item reveal">
+                        <div class="skill-name">FEA (Abaqus)</div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" data-width="70"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item reveal">
+                        <div class="skill-name">Python</div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" data-width="60"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="projects-section">
+            <div class="container">
+                <h2 class="section-title reveal">Featured Projects</h2>
+                <div class="splide project-carousel reveal">
+                    <div class="splide__track">
+                        <ul class="splide__list">
+                            <li class="splide__slide">
+                                <div class="project-card">
+                                    <img src="resources/ornithopter.jpg" alt="STEM Project Winner" class="project-image">
+                                    <div class="project-content">
+                                        <h3 class="project-title">Bachelor's Thesis: Ornithopter</h3>
+                                        <p class="project-description">Award-winning final year project. Designed and prototyped a biomechanical ornithopter to precisely mimic a bird's wing flap.</p>
+                                    </div>
+                                </div>
+                            </li>
+                            <li class="splide__slide">
+                                <div class="project-card">
+                                    <img src="resources/prototyping.jpg" alt="Personal Projects" class="project-image">
+                                    <div class="project-content">
+                                        <h3 class="project-title">Personal Prototyping</h3>
+                                        <p class="project-description">Using 3D printing, lasercutting, and electronics to invent new products, create custom solutions, and repair broken parts. A hands-on thinker and maker.</p>
+                                    </div>
+                                </div>
+                            </li>
+                            <li class="splide__slide">
+                                <div class="project-card">
+                                    <img src="resources/maakplek.jpg" alt="De Maakplek" class="project-image">
+                                    <div class="project-content">
+                                        <h3 class="project-title">Volunteer at 'De Maakplek'</h3>
+                                        <p class="project-description">Volunteering at 'De Maakplek' in Westerlo, a public makerspace. I help people use technologies like 3D printers and lasercutters, and I develop workshops.</p>
+                                    </div>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="cta-shortcut">
+            <div class="container">
+                <h2 class="section-title reveal">Ready to Connect?</h2>
+                <a href="contact.html" class="btn btn-primary reveal">
+                    <span>Send Me a Message</span>
                 </a>
-                <a href="contact.html" class="btn btn-secondary">
-                    <span>Get In Touch</span>
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-                        <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
-                    </svg>
-                </a>
             </div>
-        </div>
-    </section>
-
-    <section class="achievements">
-        <div class="container">
-            <h2 class="section-title reveal">Key Metrics</h2>
-            <div class="achievements-grid">
-                <div class="achievement-card reveal">
-                    <span class="achievement-number counter" data-target="1">0</span>
-                    <div class="achievement-label">Bachelor's Thesis Award</div>
-                </div>
-                <div class="achievement-card reveal">
-                    <span class="achievement-number counter" data-target="5">0</span>
-                    <div class="achievement-label">Industrial Placements</div>
-                </div>
-                <div class="achievement-card reveal">
-                    <span class="achievement-number counter" data-target="9">0</span>
-                    <div class="achievement-label">Key Technical Skills</div>
-                </div>
-                <div class="achievement-card reveal">
-                    <span class="achievement-number counter" data-target="2026">0</span>
-                    <div class="achievement-label">Expected Graduation</div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section class="skills-preview">
-        <div class="container">
-            <h2 class="section-title reveal">Technical Skills</h2>
-            <div class="skills-grid">
-                <div class="skill-item reveal">
-                    <div class="skill-name">MS365</div>
-                    <div class="skill-bar">
-                        <div class="skill-progress" data-width="100"></div>
-                    </div>
-                </div>
-                <div class="skill-item reveal">
-                    <div class="skill-name">Autodesk Inventor (CAD)</div>
-                    <div class="skill-bar">
-                        <div class="skill-progress" data-width="95"></div>
-                    </div>
-                </div>
-                <div class="skill-item reveal">
-                    <div class="skill-name">TIA Portal</div>
-                    <div class="skill-bar">
-                        <div class="skill-progress" data-width="80"></div>
-                    </div>
-                </div>
-                <div class="skill-item reveal">
-                    <div class="skill-name">MATLAB/Simulink</div>
-                    <div class="skill-bar">
-                        <div class="skill-progress" data-width="75"></div>
-                    </div>
-                </div>
-                <div class="skill-item reveal">
-                    <div class="skill-name">FEA (Abaqus)</div>
-                    <div class="skill-bar">
-                        <div class="skill-progress" data-width="70"></div>
-                    </div>
-                </div>
-                <div class="skill-item reveal">
-                    <div class="skill-name">Python</div>
-                    <div class="skill-bar">
-                        <div class="skill-progress" data-width="60"></div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section class="projects-section">
-        <div class="container">
-            <h2 class="section-title reveal">Featured Projects</h2>
-            <div class="splide project-carousel reveal">
-                <div class="splide__track">
-                    <ul class="splide__list">
-                        <li class="splide__slide">
-                            <div class="project-card">
-                                <img src="resources/ornithopter.jpg" alt="STEM Project Winner" class="project-image">
-                                <div class="project-content">
-                                    <h3 class="project-title">Bachelor's Thesis: Ornithopter</h3>
-                                    <p class="project-description">Award-winning final year project. Designed and prototyped a biomechanical ornithopter to precisely mimic a bird's wing flap.</p>
-                                </div>
-                            </div>
-                        </li>
-                        <li class="splide__slide">
-                            <div class="project-card">
-                                <img src="resources/prototyping.jpg" alt="Personal Projects" class="project-image">
-                                <div class="project-content">
-                                    <h3 class="project-title">Personal Prototyping</h3>
-                                    <p class="project-description">Using 3D printing, lasercutting, and electronics to invent new products, create custom solutions, and repair broken parts. A hands-on thinker and maker.</p>
-                                </div>
-                            </div>
-                        </li>
-                        <li class="splide__slide">
-                            <div class="project-card">
-                                <img src="resources/maakplek.jpg" alt="De Maakplek" class="project-image">
-                                <div class="project-content">
-                                    <h3 class="project-title">Volunteer at 'De Maakplek'</h3>
-                                    <p class="project-description">Volunteering at 'De Maakplek' in Westerlo, a public makerspace. I help people use technologies like 3D printers and lasercutters, and I develop workshops.</p>
-                                </div>
-                            </div>
-                        </li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section class="cta-shortcut">
-        <div class="container">
-            <h2 class="section-title reveal">Ready to Connect?</h2>
-            <a href="contact.html" class="btn btn-primary reveal">
-                <span>Send Me a Message</span>
-            </a>
-        </div>
-    </section>
-
-    <footer>
+        </section>
+    </main> <footer>
         <div class="footer-content">
             <p class="footer-text">&copy; 2025 Alexander Van den Putte. All rights reserved. | Industrial Engineering Portfolio</p>
         </div>
